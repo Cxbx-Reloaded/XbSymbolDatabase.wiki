@@ -1,6 +1,8 @@
 # Overview
 
-XbSymbolDatabase was established in 2018 to allow third-party projects to scan the symbols internally than keep the OOVPA database inside Cxbx-Reloaded repository. We had rebuilt OOVPA database into cleaner library collection to research from. There are some methods to improvise the database which we haven't implemented yet.
+XbSymbolDatabase was established in 2018 to allow third-party projects to scan the symbols through APIs than keep the OOVPA database inside Cxbx-Reloaded repository. We had rebuilt OOVPA database into cleaner library collection to research from. There are some methods to improvise the database which we haven't implemented yet.
+
+XbSymbolDatabase is not meant as a front-end, since it is design to be a library.
 
 **TODO: Need document of original OOVPA history**
 
