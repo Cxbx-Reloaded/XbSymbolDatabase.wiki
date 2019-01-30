@@ -1,5 +1,9 @@
 # Overview
 
+XbSymbolDatabase was established in 2018 to allow third-party projects to scan the symbols internally than keep the OOVPA database inside Cxbx-Reloaded repository. We had rebuilt OOVPA database into cleaner library collection to research from. There are some methods to improvise the database which we haven't implemented yet.
+
+**TODO: Need document of original OOVPA history**
+
 # Glossary of terms used in this project:
 
 ## Xbox Development Kit (XDK)
