@@ -2,17 +2,6 @@
 #
 # Introduction
 
-Cxbx in it's current form uses HLE (High Level Emulation).
-
-This roughly means, that code in an XBE ("_XB_"ox "_E_"xecutable) is executed as-is.
-
-However, any code that accesses Xbox hardware registers will cause problems, since this hardware is not present in the host system running Cxbx.
-
-So, for HLE to work, Cxbx needs to prevent those hardware accesses.
-
-Cxbx does this by scanning for problematic pieces of code, and patching them with replacement code that emulates the original behavior.
-
-# Scanning
 XbSymbolDatabase scans the contents of an XBE using so-called OOVPAs.
 
 OOVPA stands for "Optimized (Offset, Value)-Pair Array".
@@ -40,9 +29,11 @@ Each OOVPA describes one unique function which originated from a specific versio
 
 XbSymbolDatabase uses an OOVPA to scan for the location of that function in an XBE.
 
-OOVPAs are registered in OOVPATable's.
+OOVPAs are registered in library's OOVPATable.
 
 In it's current state, XbSymbolDatabase contains one OOVPATable per library.
+
+# Scanning
 
 Scanning for functions using OOVPAs goes roughly like this:
 
