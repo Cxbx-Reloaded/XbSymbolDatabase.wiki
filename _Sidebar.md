@@ -5,5 +5,5 @@
 
 **Development**
 * [HLE v2 Database Method](HLE-v2-Database-Method)
-* [Maintaining OOVPAs for HLE function detection](Maintaining-OOVPAs-for-HLE-function-detection)
+* [Maintaining OOVPAs for HLE function detection](Maintaining-OOVPAs-for-Symbol-detection)
 * [OOVPA sorting](OOVPA-sorting)
