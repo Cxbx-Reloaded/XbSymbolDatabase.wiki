@@ -3,7 +3,7 @@ Each library specific OOVPA database contain OOVPA registrations for all OOVPA's
 Each OOVPA registration is done using a macro called REGISTER_OOVPA.
 It's arguments are:
 
-* (symbol, version).
+* (symbol, version, ...).
 
 When all these occurrences are sorted, all symbols end up together, in incremental order of version.
 
