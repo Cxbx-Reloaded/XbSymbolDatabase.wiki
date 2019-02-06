@@ -13,7 +13,7 @@ So, for HLE to work, Cxbx needs to prevent those hardware accesses.
 Cxbx does this by scanning for problematic pieces of code, and patching them with replacement code that emulates the original behavior.
 
 # Scanning
-Cxbx scans the contents of an XBE using so-called OOVPAs.
+XbSymbolDatabase scans the contents of an XBE using so-called OOVPAs.
 
 OOVPA stands for "Optimized (Offset, Value)-Pair Array".
 
@@ -38,15 +38,15 @@ It's initial description can be read on http://www.caustik.com/cxbx/download/pro
 
 Each OOVPA describes one unique function which originated from a specific version of a library.
 
-Cxbx uses an OOVPA to scan for the location of that function in an XBE.
+XbSymbolDatabase uses an OOVPA to scan for the location of that function in an XBE.
 
 OOVPAs are registered in OOVPATable's.
 
-In it's current state, Cxbx contains one OOVPATable per version of a library.
+In it's current state, XbSymbolDatabase contains one OOVPATable per library.
 
 Scanning for functions using OOVPAs goes roughly like this:
 
-* Cxbx walks through a list of OOVPAs, and for each of these, the address range is determined and scanned through.
+* XbSymbolDatabase walks through a list of OOVPAs, and for each of these, the address range is determined and scanned through.
 * For each location in the address range, all byte offsets mentioned in the OOVPA are read from the executable and checked against the value that should be there according to the OOVPA.
 * If all checks are valid, the location is considered a match for the OOVPA and scanning continues with the next OOVPA.
 * If one or more values mismatch, it's a miss, and scanning continues through the rest of the address range.
@@ -64,13 +64,13 @@ If an OOVPA is matched to a location in the XBE, and the OOVPA is registered wit
 Thus, the problem of hardware accesses is avoided and emulated instead.
 
 # XRefs
-Apart from OOVPAs, Cxbx contains a set of so-called XRef numbers (short for cross-reference numbers), which are unique ID's to identify a function by.
+Apart from OOVPAs, XbSymbolDatabase contains a set of so-called XRef numbers (short for cross-reference numbers), which are unique ID's to identify a function by.
 
 Some OOVPAs are defined including one of these XRef numbers.
 
 When there's a match found for an OOVPA that has an XRef, the matching location is written to a list, indexed by the XRef number.
 
-Once there's a location recorded for an XRef, it's final, meaning that Cxbx will skip a scan with any other OOVPA mentioning that same XRef number.
+Once there's a location recorded for an XRef, it's final, meaning that XbSymbolDatabase will skip a scan with any other OOVPA mentioning that same XRef number.
 
 Some OOVPAs contain an XRef that must be checked for, together with the (Offset, Value)-pairs.
 
@@ -95,7 +95,7 @@ Each OOVPA must be unique from all other OOVPAs, otherwise, the same location co
 
 An OOVPA is formed by choosing a few offsets in the machine code of that function, and writing down their byte values, in such a way that no other function is identifiable with these offsetted bytes.
 
-The function an OOVPA scans for can be different between library versions. To get reliable emulation, Cxbx needs to contain unique OOVPA definitions that will match all existing versions of a function.
+The function of OOVPA scans for can be different between library versions. To get reliable emulation, XbSymbolDatabase needs to contain unique OOVPA definitions that will match all existing versions of a function.
 
 Sometimes, after a function changed in one version, it changes once more in another, later version.
 
