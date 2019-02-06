@@ -1,5 +1,5 @@
 ### Creating an OOVPA
-See [here](Maintaining-OOVPAs-for-HLE-function-detection#too-long-didnt-read).
+See [here](Maintaining-OOVPAs-for-Symbol-detection#too-long-didnt-read).
 
 The OOVPA method itself has not changed.
 
