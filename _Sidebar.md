@@ -4,6 +4,6 @@
 * [Overview of the project & Glossary of terms](Overview-of-the-project-&-Glossary-of-terms)
 
 **Development**
-* [HLE v2 Database Method](HLE-v2-Database-Method)
+* [Symbol Database v2 Method](Symbol-Database-v2-Method)
 * [Maintaining OOVPAs for Symbol detection](Maintaining-OOVPAs-for-Symbol-detection)
 * [OOVPA sorting](OOVPA-sorting)
