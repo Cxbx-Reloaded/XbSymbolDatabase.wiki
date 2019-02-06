@@ -44,6 +44,8 @@ Scanning for functions using OOVPAs goes roughly like this:
 * If the entire range is checked without finding a match, the OOVPA (or rather, the function it describes) is considered not present in the executable.
 
 # Patches
+**TODO: Either fixme or remove this section.**
+
 Together with the registration of an OOVPA in an OOVPATable, a replacement function, called a patch, can be mentioned.
 
 Registrations that don't mention a patch are not patched (obviously) but are still useful for scanning.
