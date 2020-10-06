@@ -107,30 +107,24 @@ It is recommend to keep it above 10 or 12 unique offset values.
 You can use the following method below:
 ```c
 OOVPA_NO_XREF(/*Name of a function or address*/, /*XDK version*/,/*Total of "offset, value" array*/)
-        // { Offset, opcode value },
+        // OV_MATCH( Offset, opcode value, ... ),
 OOVPA_END;
 ```
 For example:
 ```c
-OOVPA_NO_XREF(DirectSoundCreate, 3936, 10) //(1 xref entry + 9 Offset and Value)
+OOVPA_NO_XREF(DirectSoundCreate, 3936, 1+9) //(1 xref entry + 9 Offset and Value)
 
         // DirectSoundCreate+0x23 : add eax, 8
-        { 0x23, 0x83 },
-        { 0x24, 0xC0 },
-        { 0x25, 0x08 },
+        OV_MATCH(0x23, 0x83, 0xC0, 0x08),
 
         // DirectSoundCreate+0x34 : push 0x1C
-        { 0x34, 0x6A },
-        { 0x35, 0x1C },
+        OV_MATCH(0x34, 0x6A, 0x1C),
 
         // DirectSoundCreate+0x75 : sbb eax, eax
-        { 0x75, 0x1B },
-        { 0x76, 0xC0 },
+        OV_MATCH(0x75, 0x1B, 0xC0),
 
         // DirectSoundCreate+0x9B : retn 0x0C
-        { 0x9B, 0xC2 },
-        { 0x9C, 0x0C },
-        { 0x9D, 0x00 },
+        OV_MATCH(0x9B, 0xC2, 0x0C, 0x00),
 OOVPA_END;
 ```
 - OOVPA_XREF, doing this method will greatly decrease false detection over time.
@@ -143,37 +137,29 @@ OOVPA_XREF(/*Name of a function or address*/, /*XDK version*/,/*Total of "offset
     /*Total of "XREF_ENTRY" used at the very top usage only.
       It cannot be in random location or will screw up the scan method you expect it to do.*/)
 
-        // { Offset, XRefDataBaseOffset value },
+        // XREF_ENTRY( Offset, XRefDataBaseOffset value ),
         //...
 
-        // { Offset, opcode value },
+        // OV_MATCH( Offset, opcode value, ... ),
         //...
 OOVPA_END;
 ```
 For example:
 ```c
-OOVPA_XREF(CDirectSoundBuffer_GetStatus, 3936, 10, //(1 xref entry + 9 Offset and Value)
+OOVPA_XREF(CDirectSoundBuffer_GetStatus, 3936, 1+9, //(1 xref entry + 9 Offset and Value)
 
     XREF_CDirectSoundBuffer_GetStatus,
     XRefOne)
 
         // CDirectSoundBuffer_GetStatus+0x14 : call [CMcpxBuffer::GetStatus]
-        XREF_ENTRY( 0x15, XREF_CMcpxBuffer_GetStatus),
+        XREF_ENTRY(0x15, XREF_CMcpxBuffer_GetStatus),
 
         // CDirectSoundBuffer_GetStatus+0x07 : push [esp+0x10]
-        { 0x07, 0xFF },
-        { 0x08, 0x74 },
-        { 0x09, 0x24 },
-        { 0x0A, 0x10 },
-
+        OV_MATCH(0x07, 0xFF, 0x74, 0x24, 0x10),
         // CDirectSoundBuffer_GetStatus+0x11 : mov ecx, [eax+0x20]
-        { 0x11, 0x8B },
-        { 0x12, 0x48 },
-        { 0x13, 0x20 },
+        OV_MATCH(0x11, 0x8B, 0x48, 0x20),
 
         // CDirectSoundBuffer_GetStatus+0x2E : retn 0x08
-        { 0x2E, 0xC2 },
-        { 0x2F, 0x08 },
-        { 0x30, 0x00 },
+        OV_MATCH(0x2E, 0xC2, 0x08, 0x00),
 OOVPA_END;
 ```
