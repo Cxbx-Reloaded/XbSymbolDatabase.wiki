@@ -43,19 +43,6 @@ Scanning for functions using OOVPAs goes roughly like this:
 * If one or more values mismatch, it's a miss, and scanning continues through the rest of the address range.
 * If the entire range is checked without finding a match, the OOVPA (or rather, the function it describes) is considered not present in the executable.
 
-# Patches
-**TODO: Either fixme or remove this section.**
-
-Together with the registration of an OOVPA in an OOVPATable, a replacement function, called a patch, can be mentioned.
-
-Registrations that don't mention a patch are not patched (obviously) but are still useful for scanning.
-
-(See the XRef description below)
-
-If an OOVPA is matched to a location in the XBE, and the OOVPA is registered with a patch, that location is overwritten with a call to the patch, which emulates this function.
-
-Thus, the problem of hardware accesses is avoided and emulated instead.
-
 # XRefs
 Apart from OOVPAs, XbSymbolDatabase contains a set of so-called XRef numbers (short for cross-reference numbers), which are unique ID's to identify a function by.
 
