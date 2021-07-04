@@ -142,8 +142,8 @@ OOVPA_XREF(CDirectSoundBuffer_GetStatus, 3936, 1+9, //(1 xref entry + 9 Offset a
         XREF_ENTRY(0x15, XREF_CMcpxBuffer_GetStatus),
 
         // push [esp+0x10]
-        // mov ecx, [eax+0x20]
         OV_MATCH(0x07, 0xFF, 0x74, 0x24, 0x10),
+        // mov ecx, [eax+0x20]
         OV_MATCH(0x11, 0x8B, 0x48, 0x20),
 
         // retn 0x08
