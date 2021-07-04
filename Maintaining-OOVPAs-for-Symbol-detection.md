@@ -101,16 +101,16 @@ For example:
 ```c
 OOVPA_NO_XREF(DirectSoundCreate, 3936, 1+9) //(1 xref entry + 9 Offset and Value)
 
-        // DirectSoundCreate+0x23 : add eax, 8
+        // add eax, 8
         OV_MATCH(0x23, 0x83, 0xC0, 0x08),
 
-        // DirectSoundCreate+0x34 : push 0x1C
+        // push 0x1C
         OV_MATCH(0x34, 0x6A, 0x1C),
 
-        // DirectSoundCreate+0x75 : sbb eax, eax
+        // sbb eax, eax
         OV_MATCH(0x75, 0x1B, 0xC0),
 
-        // DirectSoundCreate+0x9B : retn 0x0C
+        // retn 0x0C
         OV_MATCH(0x9B, 0xC2, 0x0C, 0x00),
 OOVPA_END;
 ```
@@ -138,15 +138,15 @@ OOVPA_XREF(CDirectSoundBuffer_GetStatus, 3936, 1+9, //(1 xref entry + 9 Offset a
     XREF_CDirectSoundBuffer_GetStatus,
     XRefOne)
 
-        // CDirectSoundBuffer_GetStatus+0x14 : call [CMcpxBuffer::GetStatus]
+        // call [CMcpxBuffer::GetStatus]
         XREF_ENTRY(0x15, XREF_CMcpxBuffer_GetStatus),
 
-        // CDirectSoundBuffer_GetStatus+0x07 : push [esp+0x10]
+        // push [esp+0x10]
+        // mov ecx, [eax+0x20]
         OV_MATCH(0x07, 0xFF, 0x74, 0x24, 0x10),
-        // CDirectSoundBuffer_GetStatus+0x11 : mov ecx, [eax+0x20]
         OV_MATCH(0x11, 0x8B, 0x48, 0x20),
 
-        // CDirectSoundBuffer_GetStatus+0x2E : retn 0x08
+        // retn 0x08
         OV_MATCH(0x2E, 0xC2, 0x08, 0x00),
 OOVPA_END;
 ```
