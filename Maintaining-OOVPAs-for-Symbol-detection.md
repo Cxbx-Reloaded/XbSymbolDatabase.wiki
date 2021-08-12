@@ -93,60 +93,68 @@ However going down this path will give you a chance of false detection.
 It is recommend to keep it above 10 or 12 unique offset values.
 You can use the following method below:
 ```c
-OOVPA_NO_XREF(/*Name of a function or address*/, /*XDK version*/,/*Total of "offset, value" array*/)
-        // OV_MATCH( Offset, opcode value, ... ),
-OOVPA_END;
+OOVPA_SIG_HEADER_NO_XREF(/*Name of a function or address*/,
+                         /*XDK version*/)
+OOVPA_SIG_MATCH(
+    // OV_MATCH( Offset, opcode value, ... ),
+    // commented line here is a requirement, see https://github.com/Cxbx-Reloaded/XbSymbolDatabase/issues/146
+);
 ```
 For example:
 ```c
-OOVPA_NO_XREF(DirectSoundCreate, 3936, 1+9) //(1 xref entry + 9 Offset and Value)
+OOVPA_SIG_HEADER_NO_XREF(DirectSoundCreate,
+                         3936)
+OOVPA_SIG_MATCH(
+    // add eax, 8
+    OV_MATCH(0x23, 0x83, 0xC0, 0x08),
 
-        // add eax, 8
-        OV_MATCH(0x23, 0x83, 0xC0, 0x08),
+    // push 0x1C
+    OV_MATCH(0x34, 0x6A, 0x1C),
 
-        // push 0x1C
-        OV_MATCH(0x34, 0x6A, 0x1C),
+    // sbb eax, eax
+    OV_MATCH(0x75, 0x1B, 0xC0),
 
-        // sbb eax, eax
-        OV_MATCH(0x75, 0x1B, 0xC0),
-
-        // retn 0x0C
-        OV_MATCH(0x9B, 0xC2, 0x0C, 0x00),
-OOVPA_END;
+    // retn 0x0C
+    OV_MATCH(0x9B, 0xC2, 0x0C, 0x00),
+    //
+);
 ```
 - OOVPA_XREF, doing this method will greatly decrease false detection over time.
 Plus ability to support earlier and later XDK builds unless something has changed over several XDK builds later.
 ```c
-OOVPA_XREF(/*Name of a function or address*/, /*XDK version*/,/*Total of "offset, value" array*/,
+OOVPA_SIG_HEADER_XREF(/*Name of a function or address*/,
+                      /*XDK version*/,
 
-    /*Name of this OOVPA reference, see XRefDataBaseOffset enum for usage.*/,
+                      /*Name of this OOVPA reference, see XRefDataBaseOffset enum for usage.*/,
+                      /*Total of "XREF_ENTRY" used at the very top usage only.
+                        It cannot be in random location or will screw up the scan method you expect it to do.*/)
+OOVPA_SIG_MATCH(
+    // XREF_ENTRY( Offset, XRefDataBaseOffset value ),
+    //...
 
-    /*Total of "XREF_ENTRY" used at the very top usage only.
-      It cannot be in random location or will screw up the scan method you expect it to do.*/)
-
-        // XREF_ENTRY( Offset, XRefDataBaseOffset value ),
-        //...
-
-        // OV_MATCH( Offset, opcode value, ... ),
-        //...
-OOVPA_END;
+    // OV_MATCH( Offset, opcode value, ... ),
+    //...
+    // commented line here is a requirement, see https://github.com/Cxbx-Reloaded/XbSymbolDatabase/issues/146
+);
 ```
 For example:
 ```c
-OOVPA_XREF(CDirectSoundBuffer_GetStatus, 3936, 1+9, //(1 xref entry + 9 Offset and Value)
+OOVPA_SIG_HEADER_XREF(CDirectSoundBuffer_GetStatus,
+                      3936,
 
-    XREF_CDirectSoundBuffer_GetStatus,
-    XRefOne)
+                      XREF_CDirectSoundBuffer_GetStatus,
+                      XRefOne)
+OOVPA_SIG_MATCH(
+    // call [CMcpxBuffer::GetStatus]
+    XREF_ENTRY(0x15, XREF_CMcpxBuffer_GetStatus),
 
-        // call [CMcpxBuffer::GetStatus]
-        XREF_ENTRY(0x15, XREF_CMcpxBuffer_GetStatus),
+    // push [esp+0x10]
+    OV_MATCH(0x07, 0xFF, 0x74, 0x24, 0x10),
+    // mov ecx, [eax+0x20]
+    OV_MATCH(0x11, 0x8B, 0x48, 0x20),
 
-        // push [esp+0x10]
-        OV_MATCH(0x07, 0xFF, 0x74, 0x24, 0x10),
-        // mov ecx, [eax+0x20]
-        OV_MATCH(0x11, 0x8B, 0x48, 0x20),
-
-        // retn 0x08
-        OV_MATCH(0x2E, 0xC2, 0x08, 0x00),
-OOVPA_END;
+    // retn 0x08
+    OV_MATCH(0x2E, 0xC2, 0x08, 0x00),
+    //
+);
 ```
