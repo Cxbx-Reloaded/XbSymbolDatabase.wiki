@@ -41,10 +41,10 @@ A piece of data, uniquely identified by a Symbol. (thus, Globals are a subset of
 A piece of code, uniquely identified by a Symbol. (thus, Functions are a subset of all Symbols)
 
 ## XRef
-  A cross-referenced Symbol Location from within a Function.
+  Cross-referenced Symbol Location from within a Function.
 
 ## OOVPA
-  A data structure used as a 'thumbprint' for searching for the Location of a Function.
+  Optimized (Offset, Value)-Pair Array (OOVPA), a data structure used as a 'thumbprint' for searching for the Location of a Function.
 
 ## Symbol detection
   A method that tries to find Symbol Locations in an XBE, in the case of Cxbx using OOVPA's.
