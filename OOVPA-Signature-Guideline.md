@@ -6,8 +6,10 @@
      * i.e. three repeat pushes may only have one or two bytes each which is up to 3 or 6 bytes. Which is permitted to have in single OV_MATCH. 
    * may can have 1 to 8 values plus offset.
    * whole instruction is not a requirement.
+   * if one or more next instructions are used in a separate macro need to be on next newline. Otherwise is require to be after blank line.
  * XREF_ENTRY:
    * require at beginning of OOVPA signatures and must be group together if there are more than 1 xrefs used.
+   * requires a blank line for each reference and after the end of xref entry's group.
    * may not extend more than four references.
 
 ## OOVPA Guideline
