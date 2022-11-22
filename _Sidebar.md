@@ -8,3 +8,4 @@
 * [Symbol Database v2 Method](Symbol-Database-v2-Method)
 * [Maintaining OOVPAs for Symbol detection](Maintaining-OOVPAs-for-Symbol-detection)
 * [OOVPA sorting](OOVPA-sorting)
+* [Maintaining Database](Maintaining-Database)
