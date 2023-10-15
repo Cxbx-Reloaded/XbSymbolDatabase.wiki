@@ -88,7 +88,7 @@ In this case, the OOVPA for that re-appearance must not be copied over from an e
 # Too Long, Didn't Read
 
 To keep things simple.
-- OOVPA_NO_XREF, since a signature is not requiring a reference to another OOVPA.
+- OOVPA_SIG_HEADER_NO_XREF, since a signature is not requiring a reference to another OOVPA.
 However going down this path will give you a chance of false detection.
 It is recommend to keep it above 10 or 12 unique offset values.
 You can use the following method below:
@@ -119,7 +119,7 @@ OOVPA_SIG_MATCH(
     //
 );
 ```
-- OOVPA_XREF, doing this method will greatly decrease false detection over time.
+- OOVPA_SIG_HEADER_XREF, doing this method will greatly decrease false detection over time.
 Plus ability to support earlier and later XDK builds unless something has changed over several XDK builds later.
 ```c
 OOVPA_SIG_HEADER_XREF(/*Name of a function or address*/,
