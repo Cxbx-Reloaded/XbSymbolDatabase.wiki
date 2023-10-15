@@ -13,15 +13,15 @@
    * may not extend more than four references.
 
 ## OOVPA Guideline
- * OOVPA_NO_XREF:
+ * OOVPA_SIG_HEADER_NO_XREF:
    * may not be less than 8 offset value pairs.
    * may not extend more than 30 offset value pairs.
      * i.e. OV_MATCH with 4 values is equivalent to 4 offset value pairs.
    * do require at least one or two unique instructions or matching pair of instructions to secure.
- * OOVPA_XREF:
-   * if using XRefZero, follow OOVPA_NO_XREF's expectation.
+ * OOVPA_SIG_HEADER_XREF:
+   * if using XRefZero, follow OOVPA_SIG_HEADER_NO_XREF's expectation.
    * do at least try keep below 18 offset value pairs whenever is possible.
- * OOVPA_xxxx_DETECT:
-   * same guideline as OOVPA_XREF or OOVPA_NO_XREF.
+ * OOVPA_SIG_HEADER_xxxx_DETECT:
+   * same guideline as OOVPA_SIG_HEADER_XREF or OOVPA_SIG_HEADER_NO_XREF.
    * must be fully aware and acknowledge signature you make is designated to select specific duplicate functions.
      * it will suppress warning message and convert into a debug message.
