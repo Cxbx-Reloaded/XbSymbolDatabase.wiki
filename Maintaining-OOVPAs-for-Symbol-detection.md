@@ -124,8 +124,6 @@ Plus ability to support earlier and later XDK builds unless something has change
 ```c
 OOVPA_SIG_HEADER_XREF(/*Name of a function or address*/,
                       /*XDK version*/,
-
-                      /*Name of this OOVPA reference, see XRefDataBaseOffset enum for usage.*/,
                       /*Total of "XREF_ENTRY" used at the very top usage only.
                         It cannot be in random location or will screw up the scan method you expect it to do.*/)
 OOVPA_SIG_MATCH(
@@ -141,8 +139,6 @@ For example:
 ```c
 OOVPA_SIG_HEADER_XREF(CDirectSoundBuffer_GetStatus,
                       3936,
-
-                      XREF_CDirectSoundBuffer_GetStatus,
                       XRefOne)
 OOVPA_SIG_MATCH(
     // call [CMcpxBuffer::GetStatus]
